@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GramConnect — Digital Presence for Every Gram Panchayat</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --ink: #0c1a12;
+            --ink-mid: #1e3828;
+            --forest: #0F6E56;
+            --forest-mid: #1D9E75;
+            --forest-light: #E1F5EE;
+            --saffron: #EF9F27;
+            --saffron-light: #FFF4DF;
+            --saffron-dark: #B87818;
+            --violet: #534AB7;
+            --violet-light: #EEEDFE;
+            --cream: #FDFAF5;
+            --stone: #f5f0e8;
+            --border: #e5ddd0;
+            --text: #1a1a1a;
+            --text-muted: #5c5c5c;
+            --text-light: #8a8a8a;
+            --white: #ffffff;
+            --r: 10px;
+            --r-lg: 18px;
+            --r-xl: 28px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Sora', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            background: var(--ink);
+            padding: 9px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .topbar strong {
+            color: var(--saffron);
+        }
+
+        .topbar a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .topbar a:hover {
+            color: #fff;
+        }
+
+        /* NAV */
+        nav {
+            background: rgba(253, 250, 245, 0.97);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+
+        .nav-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            background: var(--forest);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 800;
+            font-family: 'Sora', sans-serif;
+            letter-spacing: -1px;
+        }
+
+        .logo-text {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 17px;
+            color: var(--ink);
+            letter-spacing: -0.3px;
+        }
+
+        .logo-text span {
+            color: var(--forest);
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            color: var(--text-light);
+            display: block;
+            margin-top: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 7px;
+            transition: all 0.15s;
+        }
+
+        .nav-links a:hover {
+            background: var(--forest-light);
+            color: var(--forest);
+        }
+
+        .nav-cta {
+            background: var(--forest) !important;
+            color: #fff !important;
+            padding: 8px 20px !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--ink-mid) !important;
+        }
+
+        /* HERO */
+        .hero {
+            background: var(--ink);
+            overflow: hidden;
+            position: relative;
+            padding: 0;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.04;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255, 255, 255, 1) 40px, rgba(255, 255, 255, 1) 41px), repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255, 255, 255, 1) 40px, rgba(255, 255, 255, 1) 41px);
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -200px;
+            right: -100px;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(29, 158, 117, 0.18) 0%, transparent 70%);
+        }
+
+        .hero-glow2 {
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(239, 159, 39, 0.1) 0%, transparent 70%);
+        }
+
+        .hero-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 88px 24px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(29, 158, 117, 0.15);
+            border: 1px solid rgba(29, 158, 117, 0.3);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            color: var(--forest-mid);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Sora', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.06;
+            color: #fff;
+            letter-spacing: -2px;
+            margin-bottom: 12px;
+            max-width: 820px;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--saffron);
+        }
+
+        .hero-hindi {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 19px;
+            color: rgba(255, 255, 255, 0.45);
+            margin-bottom: 22px;
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.62);
+            max-width: 540px;
+            margin-bottom: 36px;
+            line-height: 1.75;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 56px;
+        }
+
+        .btn-primary {
+            background: var(--saffron);
+            color: var(--ink);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.15s;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .btn-primary:hover {
+            background: #f5b030;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(239, 159, 39, 0.35);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.15s;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .hero-statsbar {
+            background: rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 26px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .hstat {
+            text-align: center;
+            padding: 0 16px;
+        }
+
+        .hstat+.hstat {
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hstat .val {
+            font-family: 'Sora', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -1px;
+        }
+
+        .hstat .val em {
+            color: var(--saffron);
+            font-style: normal;
+        }
+
+        .hstat .lbl {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 5px;
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 80px 24px;
+        }
+
+        .section.alt {
+            background: #fff;
+        }
+
+        .section.stone {
+            background: var(--stone);
+        }
+
+        .section.dark {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .ey-green {
+            background: var(--forest-light);
+            color: var(--forest);
+        }
+
+        .ey-amber {
+            background: var(--saffron-light);
+            color: var(--saffron-dark);
+        }
+
+        .ey-violet {
+            background: var(--violet-light);
+            color: var(--violet);
+        }
+
+        .ey-white {
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            line-height: 1.15;
+        }
+
+        .section-sub {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin-bottom: 48px;
+            line-height: 1.7;
+        }
+
+        /* MARQUEE */
+        .marquee-section {
+            background: var(--forest);
+            padding: 16px 0;
+            overflow: hidden;
+        }
+
+        .marquee-track {
+            display: flex;
+            white-space: nowrap;
+            animation: ticker 32s linear infinite;
+        }
+
+        .marquee-item {
+            padding: 0 36px;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-right: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .marquee-item span {
+            color: #fff;
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* PROBLEM */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .problem-visual {
+            background: linear-gradient(135deg, #0c1a12, #1e3828);
+            border-radius: var(--r-xl);
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .pv-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .pv-row:last-child {
+            border-bottom: none;
+        }
+
+        .pv-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .pv-bad {
+            background: rgba(192, 57, 43, 0.2);
+        }
+
+        .pv-good {
+            background: rgba(29, 158, 117, 0.2);
+        }
+
+        .pv-row .pv-text strong {
+            font-size: 13px;
+            color: #fff;
+            display: block;
+        }
+
+        .pv-row .pv-text span {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .problem-points {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .pp-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 22px;
+        }
+
+        .pp-card .num {
+            font-family: 'Sora', sans-serif;
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--forest-light);
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .pp-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 4px 0;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .pp-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* PACKAGES */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .pkg {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--r-xl);
+            padding: 30px;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .pkg:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
+        }
+
+        .pkg.featured {
+            border-color: var(--saffron);
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .pkg-pop {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--saffron);
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 18px;
+            border-radius: 20px;
+            white-space: nowrap;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .pkg-badge {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .b-green {
+            background: var(--forest-light);
+            color: var(--forest);
+        }
+
+        .b-amber {
+            background: var(--saffron-light);
+            color: var(--saffron-dark);
+        }
+
+        .b-violet {
+            background: var(--violet-light);
+            color: var(--violet);
+        }
+
+        .featured .b-amber {
+            background: rgba(239, 159, 39, 0.2);
+            color: var(--saffron);
+        }
+
+        .pkg-price {
+            font-family: 'Sora', sans-serif;
+            font-size: 44px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .pkg-price sup {
+            font-size: 18px;
+            font-weight: 600;
+            vertical-align: top;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .pkg-tagline {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            line-height: 1.4;
+        }
+
+        .featured .pkg-tagline {
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .pkg-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+
+        .featured .pkg-divider {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .pkg-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 26px;
+        }
+
+        .pkg-features li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .pkg-features li::before {
+            content: '✓';
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--forest-light);
+            color: var(--forest);
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .featured .pkg-features li {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .featured .pkg-features li::before {
+            background: rgba(29, 158, 117, 0.3);
+            color: var(--forest-mid);
+        }
+
+        .pkg-btn {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            font-family: 'Sora', sans-serif;
+            transition: all 0.15s;
+        }
+
+        .btn-green-pkg {
+            background: var(--forest);
+            color: #fff;
+        }
+
+        .btn-green-pkg:hover {
+            background: var(--ink-mid);
+        }
+
+        .btn-saffron-pkg {
+            background: var(--saffron);
+            color: var(--ink);
+        }
+
+        .btn-saffron-pkg:hover {
+            background: #f5b030;
+        }
+
+        .btn-violet-pkg {
+            background: var(--violet);
+            color: #fff;
+        }
+
+        .btn-violet-pkg:hover {
+            background: #423aaa;
+        }
+
+        .pkg-note {
+            font-size: 11px;
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        .featured .pkg-note {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* FEATURES GRID */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .feat-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 24px;
+            transition: box-shadow 0.2s;
+        }
+
+        .feat-card:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .feat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .feat-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .feat-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* DEMO SHOWCASE */
+        .demo-showcase {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .demo-browser {
+            background: var(--white);
+            border-radius: var(--r-xl);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.12);
+        }
+
+        .browser-bar {
+            background: #f0ebe3;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .b-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .b-red {
+            background: #ff5f57;
+        }
+
+        .b-yellow {
+            background: #febc2e;
+        }
+
+        .b-green {
+            background: #28c840;
+        }
+
+        .b-url {
+            background: #fff;
+            border-radius: 6px;
+            padding: 4px 12px;
+            font-size: 11px;
+            color: var(--text-muted);
+            flex: 1;
+            margin-left: 8px;
+        }
+
+        .browser-content {
+            height: 360px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .demo-preview {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #064d3c 0%, #0F6E56 55%, #1D9E75 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .dp-title {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .dp-sub {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .dp-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        .dp-tag {
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 11px;
+            color: #fff;
+        }
+
+        .dp-open {
+            margin-top: 14px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.15s;
+        }
+
+        .dp-open:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .demo-right h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+
+        .demo-right p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        .demo-points {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .demo-point {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .dp-num {
+            width: 32px;
+            height: 32px;
+            background: var(--forest);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .dp-txt strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .dp-txt span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .demo-cta-wrap {
+            margin-top: 28px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline-grn {
+            background: transparent;
+            color: var(--forest);
+            border: 1.5px solid var(--forest);
+            padding: 11px 22px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.15s;
+        }
+
+        .btn-outline-grn:hover {
+            background: var(--forest);
+            color: #fff;
+        }
+
+        /* HOW IT WORKS */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 27px;
+            left: 12%;
+            right: 12%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--forest), var(--saffron));
+            z-index: 0;
+        }
+
+        .step {
+            text-align: center;
+            padding: 0 18px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-num {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--forest);
+            color: #fff;
+            font-family: 'Sora', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 4px solid var(--stone);
+        }
+
+        .step:nth-child(2) .step-num {
+            background: var(--forest-mid);
+        }
+
+        .step:nth-child(3) .step-num {
+            background: var(--saffron);
+        }
+
+        .step:nth-child(4) .step-num {
+            background: var(--saffron-dark);
+        }
+
+        .step h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .step p {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* TESTIMONIALS */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .testi-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 24px;
+        }
+
+        .testi-stars {
+            color: var(--saffron);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .testi-quote {
+            font-size: 30px;
+            color: var(--forest-light);
+            font-family: 'Sora', sans-serif;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .testi-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testi-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--forest-light);
+        }
+
+        .testi-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .testi-role {
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        /* DISTRICT PARTNERS */
+        .partner-banner {
+            background: linear-gradient(135deg, var(--forest), var(--forest-mid));
+            border-radius: var(--r-xl);
+            padding: 48px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .pb-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .pb-sub {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .pb-actions {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .pb-stat {
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: var(--r);
+            padding: 12px 18px;
+            font-size: 13px;
+            color: #fff;
+        }
+
+        .pb-stat strong {
+            display: block;
+            font-size: 20px;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .district-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .dp-pill {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .dp-pill:hover,
+        .dp-pill.active {
+            background: var(--forest);
+            color: #fff;
+            border-color: var(--forest);
+        }
+
+        .dp-pill.soon {
+            opacity: 0.4;
+            cursor: default;
+        }
+
+        .dp-pill.soon:hover {
+            background: var(--white);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        /* FAQ */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+        }
+
+        .faq-q {
+            padding: 18px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            gap: 16px;
+        }
+
+        .faq-q .icon {
+            font-size: 18px;
+            flex-shrink: 0;
+            transition: transform 0.2s;
+            color: var(--forest);
+        }
+
+        .faq-a {
+            padding: 0 22px 18px;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            display: none;
+        }
+
+        .faq-item.open .faq-a {
+            display: block;
+        }
+
+        .faq-item.open .icon {
+            transform: rotate(45deg);
+        }
+
+        /* CONTACT */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .contact-form-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-xl);
+            padding: 36px;
+        }
+
+        .contact-form-card h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .contact-form-card .form-intro {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .fg {
+            margin-bottom: 14px;
+        }
+
+        .fg label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .fg input,
+        .fg select,
+        .fg textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--cream);
+            outline: none;
+            transition: border-color 0.15s;
+        }
+
+        .fg input:focus,
+        .fg select:focus,
+        .fg textarea:focus {
+            border-color: var(--forest-mid);
+            background: #fff;
+        }
+
+        .fg textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--forest);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Sora', sans-serif;
+            transition: all 0.15s;
+        }
+
+        .form-submit:hover {
+            background: var(--ink-mid);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .ci-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 22px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .ci-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .ci-grn {
+            background: var(--forest-light);
+        }
+
+        .ci-amb {
+            background: var(--saffron-light);
+        }
+
+        .ci-vio {
+            background: var(--violet-light);
+        }
+
+        .ci-card h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .ci-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .ci-card a {
+            color: var(--forest);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .urgency-box {
+            background: linear-gradient(90deg, var(--saffron), #f5c84a);
+            border-radius: var(--r-lg);
+            padding: 18px 22px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .urgency-box strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 2px;
+        }
+
+        .urgency-box span {
+            font-size: 12px;
+            color: rgba(12, 26, 18, 0.7);
+        }
+
+        /* MOTIF BAR */
+        .motif {
+            height: 6px;
+            background: repeating-linear-gradient(90deg, #EF9F27 0, #EF9F27 24px, #0F6E56 24px, #0F6E56 48px, #fff 48px, #fff 60px, #0F6E56 60px, #0F6E56 84px, #EF9F27 84px, #EF9F27 108px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--ink);
+            color: rgba(255, 255, 255, 0.55);
+            padding: 60px 24px 24px;
+        }
+
+        .footer-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Sora', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .f-sb {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+
+        .f-sb:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .footer-col h4 {
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.42);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.15s;
+        }
+
+        .footer-col a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-bottom p {
+            font-size: 12px;
+        }
+
+        .footer-bottom .ctpl {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .powered-note {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.28);
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+
+        .powered-note strong {
+            color: var(--saffron);
+        }
+
+        /* STICKY CTA */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--ink);
+            border-top: 2px solid var(--saffron);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 300;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .sticky-cta.visible {
+            transform: translateY(0);
+        }
+
+        .sticky-cta p {
+            font-size: 14px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .sticky-cta p span {
+            color: var(--saffron);
+        }
+
+        .sticky-cta-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        @media(max-width:900px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .packages-grid,
+            .features-grid,
+            .problem-grid,
+            .demo-showcase,
+            .contact-wrap,
+            .footer-top,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps::before {
+                display: none;
+            }
+
+            .hero-statsbar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .district-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .partner-banner {
+                grid-template-columns: 1fr;
+            }
+
+            .pb-actions {
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <span>🌾 &nbsp; Digital Presence for Every Gram Panchayat in Rajasthan &nbsp;|&nbsp; <strong>9,894</strong>
+            Panchayats. We're connecting every one.</span>
+        <div>
+            <a href="#contact">Get a Demo</a>
+            <a href="tel:+919829000000">📞 +91 98290 XXXXX</a>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-mark">GC</div>
+                <div>
+                    <div class="logo-text">Gram<span>Connect</span></div>
+                    <span class="logo-sub">powered by CTPL</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="#packages">Packages</a>
+                <a href="#features">Features</a>
+                <a href="#demo">Live Demo</a>
+                <a href="#partners">District Partners</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact" class="nav-cta">Get Started →</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-pattern"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-glow2"></div>
+        <div class="hero-inner">
+            <div class="hero-eyebrow">🏡 Digital Gram Panchayat Package</div>
+            <h1>Your Village.<br><em>Known. Trusted.</em><br>Connected.</h1>
+            <p class="hero-hindi">हर ग्राम पंचायत की अपनी डिजिटल पहचान — अभी शुरू करें</p>
+            <p class="hero-desc">GramConnect builds a professional website, social media presence, and community
+                platform for your Gram Panchayat — so your village gets the visibility it deserves.</p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn-primary">Get Your Panchayat Online →</a>
+                <a href="#demo" class="btn-ghost">See Live Demo</a>
+            </div>
+        </div>
+        <div class="hero-statsbar">
+            <div class="hstat">
+                <div class="val"><em>9,894</em></div>
+                <div class="lbl">Gram Panchayats in Rajasthan</div>
+            </div>
+            <div class="hstat">
+                <div class="val">3</div>
+                <div class="lbl">Packages — ₹50K to ₹3L</div>
+            </div>
+            <div class="hstat">
+                <div class="val">7</div>
+                <div class="lbl">Days to go live</div>
+            </div>
+            <div class="hstat">
+                <div class="val"><em>2.5L+</em></div>
+                <div class="lbl">GP opportunity across India</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-item">🏛 <span>Panchayat Website</span></div>
+            <div class="marquee-item">📱 <span>Social Media Setup</span></div>
+            <div class="marquee-item">▶ <span>YouTube Channel</span></div>
+            <div class="marquee-item">📢 <span>WhatsApp Broadcast</span></div>
+            <div class="marquee-item">🏡 <span>Village Profile</span></div>
+            <div class="marquee-item">🌾 <span>Scheme Information</span></div>
+            <div class="marquee-item">📋 <span>Grievance Portal</span></div>
+            <div class="marquee-item">📸 <span>Photo & Video Gallery</span></div>
+            <div class="marquee-item">📰 <span>News & Announcements</span></div>
+            <div class="marquee-item">🤝 <span>Community Building</span></div>
+            <!-- duplicate for loop -->
+            <div class="marquee-item">🏛 <span>Panchayat Website</span></div>
+            <div class="marquee-item">📱 <span>Social Media Setup</span></div>
+            <div class="marquee-item">▶ <span>YouTube Channel</span></div>
+            <div class="marquee-item">📢 <span>WhatsApp Broadcast</span></div>
+            <div class="marquee-item">🏡 <span>Village Profile</span></div>
+            <div class="marquee-item">🌾 <span>Scheme Information</span></div>
+            <div class="marquee-item">📋 <span>Grievance Portal</span></div>
+            <div class="marquee-item">📸 <span>Photo & Video Gallery</span></div>
+            <div class="marquee-item">📰 <span>News & Announcements</span></div>
+            <div class="marquee-item">🤝 <span>Community Building</span></div>
+        </div>
+    </div>
+
+    <!-- PROBLEM -->
+    <section class="section alt" id="problem">
+        <div class="container">
+            <div class="problem-grid">
+                <div>
+                    <span class="section-eyebrow ey-green">The Gap</span>
+                    <h2 class="section-title">Your village works hard. The world just doesn't know yet.</h2>
+                    <p class="section-sub" style="margin-bottom:28px;">Most Gram Panchayats in India have no digital
+                        presence — no website, no social media, no way for people inside or outside the village to stay
+                        informed and connected.</p>
+                    <div class="problem-points">
+                        <div class="pp-card">
+                            <div class="num">9,894</div>
+                            <h4>Gram Panchayats in Rajasthan</h4>
+                            <p>Fewer than 200 have any meaningful online presence. Every one of them deserves better.
+                            </p>
+                        </div>
+                        <div class="pp-card">
+                            <div class="num">0</div>
+                            <h4>Digital visibility for most villages</h4>
+                            <p>Scheme information, local contacts, and community news — all missing from the internet
+                                entirely.</p>
+                        </div>
+                        <div class="pp-card">
+                            <div class="num">10Cr+</div>
+                            <h4>Rural Indians on smartphones</h4>
+                            <p>Villagers are already online. Their Gram Panchayat just isn't there with them yet.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="problem-visual">
+                    <div
+                        style="color:rgba(255,255,255,0.4);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">
+                        Before → After GramConnect</div>
+                    <div class="pv-row">
+                        <div class="pv-icon pv-bad">❌</div>
+                        <div class="pv-text"><strong>No website or village profile</strong><span>Villagers can't find
+                                scheme info, contacts, or news online</span></div>
+                    </div>
+                    <div class="pv-row">
+                        <div class="pv-icon pv-good">✅</div>
+                        <div class="pv-text"><strong>Professional GP website — live in 7 days</strong><span>Schemes,
+                                directory, gallery, news — all in Hindi</span></div>
+                    </div>
+                    <div class="pv-row">
+                        <div class="pv-icon pv-bad">❌</div>
+                        <div class="pv-text"><strong>No social media presence</strong><span>Community updates get lost
+                                or reach nobody</span></div>
+                    </div>
+                    <div class="pv-row">
+                        <div class="pv-icon pv-good">✅</div>
+                        <div class="pv-text"><strong>Facebook + YouTube + WhatsApp Channel</strong><span>Village stays
+                                informed and connected in real time</span></div>
+                    </div>
+                    <div class="pv-row">
+                        <div class="pv-icon pv-bad">❌</div>
+                        <div class="pv-text"><strong>Schemes go unclaimed</strong><span>No awareness means eligible
+                                families miss out on benefits</span></div>
+                    </div>
+                    <div class="pv-row">
+                        <div class="pv-icon pv-good">✅</div>
+                        <div class="pv-text"><strong>Scheme hub with eligibility info</strong><span>All central & state
+                                schemes in one place, in Hindi</span></div>
+                    </div>
+                    <div class="pv-row">
+                        <div class="pv-icon pv-bad">❌</div>
+                        <div class="pv-text"><strong>Complaints handled through queues</strong><span>Issues get delayed,
+                                forgotten, or lost in paperwork</span></div>
+                    </div>
+                    <div class="pv-row">
+                        <div class="pv-icon pv-good">✅</div>
+                        <div class="pv-text"><strong>Online grievance portal</strong><span>Complaints submitted,
+                                tracked, and resolved digitally</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="section stone" id="packages">
+        <div class="container">
+            <div style="text-align:center;">
+                <span class="section-eyebrow ey-amber">Our Packages</span>
+                <h2 class="section-title">तीन पैकेज — हर पंचायत के लिए</h2>
+                <p class="section-sub" style="margin:0 auto 52px;">Three packages built for different needs — from a
+                    simple village web presence to a full community media platform. All delivered within 14 days.</p>
+            </div>
+            <div class="packages-grid">
+
+                <!-- PACKAGE 1 -->
+                <div class="pkg">
+                    <span class="pkg-badge b-green">🌱 पहचान पैकेज</span>
+                    <div class="pkg-price"><sup>₹</sup>50,000</div>
+                    <div class="pkg-tagline">Pehchaan Package — Your village, online for the first time</div>
+                    <div class="pkg-divider"></div>
+                    <ul class="pkg-features">
+                        <li>Custom Gram Panchayat Website</li>
+                        <li>Village Profile & Demographics</li>
+                        <li>Government Scheme Info Page</li>
+                        <li>Local Services Directory</li>
+                        <li>Photo Gallery</li>
+                        <li>News & Notice Board</li>
+                        <li>Contact & Complaint Form</li>
+                        <li>Google Maps Integration</li>
+                        <li>Mobile-First, Hindi-First Design</li>
+                        <li>1 Year Hosting Included</li>
+                        <li>Leader Profile Page</li>
+                    </ul>
+                    <a href="#contact" class="pkg-btn btn-green-pkg">Get Started →</a>
+                    <p class="pkg-note">Delivered in 7 days · 50% advance</p>
+                </div>
+
+                <!-- PACKAGE 2 FEATURED -->
+                <div class="pkg featured">
+                    <div class="pkg-pop">⭐ सबसे लोकप्रिय</div>
+                    <span class="pkg-badge b-amber">🌻 जनजुड़ाव पैकेज</span>
+                    <div class="pkg-price" style="color:#fff;"><sup style="color:#fff;">₹</sup>1,00,000</div>
+                    <div class="pkg-tagline">Janjudaav Package — Build a real community audience online</div>
+                    <div class="pkg-divider"></div>
+                    <ul class="pkg-features">
+                        <li>Everything in पहचान Package</li>
+                        <li>Citizen Grievance Portal</li>
+                        <li>Government Scheme Aggregator</li>
+                        <li>YouTube Channel Setup & Branding</li>
+                        <li>Facebook Page Setup & Design</li>
+                        <li>WhatsApp Broadcast Channel</li>
+                        <li>2 Social Media Accounts Managed</li>
+                        <li>8 Posts/Month (Hindi Content)</li>
+                        <li>Monthly Reach Report</li>
+                        <li>1 Year Social Media Support</li>
+                    </ul>
+                    <a href="#contact" class="pkg-btn btn-saffron-pkg">Get Started →</a>
+                    <p class="pkg-note">Delivered in 10 days · 50% advance</p>
+                </div>
+
+                <!-- PACKAGE 3 -->
+                <div class="pkg">
+                    <span class="pkg-badge b-violet">🌳 विश्वास पैकेज</span>
+                    <div class="pkg-price"><sup>₹</sup>3,00,000</div>
+                    <div class="pkg-tagline">Vishwaas Package — Full digital authority & community trust</div>
+                    <div class="pkg-divider"></div>
+                    <ul class="pkg-features">
+                        <li>Everything in जनजुड़ाव Package</li>
+                        <li>Personal Brand Website</li>
+                        <li>Full Social Media Management</li>
+                        <li>Facebook & Google Ad Campaigns</li>
+                        <li>YouTube Channel Growth Strategy</li>
+                        <li>Community Brand Identity Kit</li>
+                        <li>Monthly Video Content (4 videos)</li>
+                        <li>Audience Growth Analytics</li>
+                        <li>Quarterly Strategy Consultation</li>
+                        <li>Direct Support from CTPL Team</li>
+                    </ul>
+                    <a href="#contact" class="pkg-btn btn-violet-pkg">Get Started →</a>
+                    <p class="pkg-note">Delivered in 14 days · 50% advance</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DEMO -->
+    <section class="section alt" id="demo">
+        <div class="container">
+            <div class="demo-showcase">
+                <div>
+                    <div class="demo-browser">
+                        <div class="browser-bar">
+                            <div class="b-dot b-red"></div>
+                            <div class="b-dot b-yellow"></div>
+                            <div class="b-dot b-green"></div>
+                            <div class="b-url">🔒 ramgarh.gramconnect.in</div>
+                        </div>
+                        <div class="browser-content">
+                            <div class="demo-preview">
+                                <div style="font-size:46px;">🏡</div>
+                                <div class="dp-title">रामगढ़ ग्राम पंचायत</div>
+                                <div class="dp-sub">Ramgarh Gram Panchayat · Jaipur District</div>
+                                <div class="dp-tags">
+                                    <div class="dp-tag">🏛 Village Profile</div>
+                                    <div class="dp-tag">📋 Schemes</div>
+                                    <div class="dp-tag">📞 Directory</div>
+                                    <div class="dp-tag">📸 Gallery</div>
+                                    <div class="dp-tag">📢 News</div>
+                                </div>
+                                <a href="digital_gram_panchayat_demo.html" target="_blank" class="dp-open">👁 Open Live
+                                    Demo →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-right">
+                    <span class="section-eyebrow ey-green">Live Demo</span>
+                    <h3>See exactly what your village website will look like.</h3>
+                    <p>We built a complete working demo for Ramgarh Gram Panchayat — with a village profile, leadership
+                        section, scheme information, photo gallery, news board, and a working complaint form. Your site
+                        is fully customised to your village.</p>
+                    <div class="demo-points">
+                        <div class="demo-point">
+                            <div class="dp-num">1</div>
+                            <div class="dp-txt"><strong>Hindi-first design</strong><span>Every section is written so
+                                    villagers can read and use it on any phone</span></div>
+                        </div>
+                        <div class="demo-point">
+                            <div class="dp-num">2</div>
+                            <div class="dp-txt"><strong>Works on 2G speed</strong><span>Fast, lightweight, loads quickly
+                                    even in low-connectivity villages</span></div>
+                        </div>
+                        <div class="demo-point">
+                            <div class="dp-num">3</div>
+                            <div class="dp-txt"><strong>Social media fully linked</strong><span>Facebook, YouTube,
+                                    WhatsApp & Instagram all clickable from the site</span></div>
+                        </div>
+                        <div class="demo-point">
+                            <div class="dp-num">4</div>
+                            <div class="dp-txt"><strong>Village identity front & centre</strong><span>Leadership,
+                                    village stats, and scheme info — everything in one place</span></div>
+                        </div>
+                    </div>
+                    <div class="demo-cta-wrap">
+                        <a href="digital_gram_panchayat_demo.html" target="_blank" class="btn-primary">Open Live Demo
+                            →</a>
+                        <a href="#contact" class="btn-outline-grn">Request Custom Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section stone" id="features">
+        <div class="container">
+            <span class="section-eyebrow ey-green">What's Included</span>
+            <h2 class="section-title">Everything a Gram Panchayat needs online.</h2>
+            <p class="section-sub">Built for rural India — in Hindi, on mobile, designed for trust and community
+                connection.</p>
+            <div class="features-grid">
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:var(--forest-light);">🏛</div>
+                    <h4>Panchayat Website</h4>
+                    <p>A complete, professional website with your GP's identity, history, leadership profile, and all
+                        village information — live in 7 days.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:var(--saffron-light);">🏡</div>
+                    <h4>Village Profile</h4>
+                    <p>Full village demographics, Sarpanch bio, ward member list, and leadership section — all clearly
+                        laid out in Hindi and English.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:#E6F1FB;">🌾</div>
+                    <h4>Government Scheme Hub</h4>
+                    <p>Central and state schemes — PMAY, JJM, Chiranjeevi, MGNREGS — listed in Hindi with eligibility,
+                        benefits, and how to apply.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:var(--forest-light);">📞</div>
+                    <h4>Local Services Directory</h4>
+                    <p>Hospital, school, police, bank, post office, anganwadi — all contacts in one place so villagers
+                        can find help instantly.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:var(--saffron-light);">📸</div>
+                    <h4>Photo & Video Gallery</h4>
+                    <p>Showcase village events, development work, and community celebrations. Embed YouTube videos
+                        directly on your site.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:var(--violet-light);">📢</div>
+                    <h4>News & Notice Board</h4>
+                    <p>Post gram sabha dates, scheme deadlines, and local announcements. WhatsApp broadcast integration
+                        for instant reach.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:var(--forest-light);">📋</div>
+                    <h4>Grievance Portal</h4>
+                    <p>Citizens submit complaints about water, roads, electricity, and certificates online. Tracked
+                        digitally — no paper queues.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:var(--saffron-light);">📱</div>
+                    <h4>Social Media Setup</h4>
+                    <p>Facebook, YouTube, WhatsApp Channel, and Instagram — all set up, branded, and connected to your
+                        GP website from day one.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:var(--violet-light);">🤝</div>
+                    <h4>Community Audience Building</h4>
+                    <p>Regular Hindi content, community posts, and engagement strategy that builds a loyal local
+                        audience who knows and trusts the Panchayat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section alt" id="process">
+        <div class="container">
+            <div style="text-align:center;">
+                <span class="section-eyebrow ey-amber">How It Works</span>
+                <h2 class="section-title">आपका गाँव — 7 दिन में डिजिटल</h2>
+                <p class="section-sub" style="margin:0 auto 56px;">A simple, WhatsApp-based process designed to work for
+                    every Gram Panchayat in Rajasthan — no office visit, no technical knowledge needed.</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h4>Call or WhatsApp Us</h4>
+                    <p>Share your GP name, Sarpanch details, and choose a package. Pay 50% advance via PhonePe or
+                        Razorpay instantly.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h4>We Collect Your Content</h4>
+                    <p>Our team gathers your photos, village data, leadership bios, and local contacts — all through
+                        WhatsApp, in your language.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h4>We Build Everything</h4>
+                    <p>Your website and social media accounts are created and branded. You review and approve before
+                        anything goes live.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <h4>Your GP Goes Live</h4>
+                    <p>Your village is online. Pay the remaining 50%, share your new website with the whole community,
+                        and let the world discover you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section stone" id="testimonials">
+        <div class="container">
+            <span class="section-eyebrow ey-green">Community Voices</span>
+            <h2 class="section-title">गाँव वालों की बात</h2>
+            <p class="section-sub">What Gram Panchayat leaders say after their village went digital with GramConnect.
+            </p>
+            <div class="testimonials-grid">
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★★</div>
+                    <div class="testi-quote">"</div>
+                    <p class="testi-text">GramConnect ने हमारे गाँव को डिजिटल नक्शे पर डाल दिया। अब लोग website से
+                        scheme की जानकारी लेते हैं। पंचायत की साख बढ़ी है।</p>
+                    <div class="testi-author">
+                        <img class="testi-avatar"
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80"
+                            alt="Sarpanch">
+                        <div>
+                            <div class="testi-name">Ramesh Singh Meena</div>
+                            <div class="testi-role">Sarpanch, Ramgarh GP · Jaipur</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★★</div>
+                    <div class="testi-quote">"</div>
+                    <p class="testi-text">Facebook और WhatsApp channel से गाँव के सभी लोग जुड़ गए हैं। हर notice अब सबको
+                        मिल जाती है। जनजुड़ाव पैकेज बहुत काम का है।</p>
+                    <div class="testi-author">
+                        <img class="testi-avatar"
+                            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80"
+                            alt="Sarpanch">
+                        <div>
+                            <div class="testi-name">Priya Devi Gurjar</div>
+                            <div class="testi-role">Sarpanch, Chandlai GP · Ajmer</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-stars">★★★★★</div>
+                    <div class="testi-quote">"</div>
+                    <p class="testi-text">7 दिन में website live हो गई, सब WhatsApp पर हुआ। गाँव में दिखाई तो सब हैरान।
+                        CTPL team ने बहुत अच्छा काम किया। सच में गर्व महसूस हुआ।</p>
+                    <div class="testi-author">
+                        <img class="testi-avatar"
+                            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&q=80" alt="Sarpanch">
+                        <div>
+                            <div class="testi-name">Mahendra Prajapat</div>
+                            <div class="testi-role">Gram Sachiv, Kaladera GP · Jaipur</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DISTRICT PARTNERS -->
+    <section class="section alt" id="partners">
+        <div class="container">
+            <div class="partner-banner">
+                <div>
+                    <p
+                        style="color:rgba(255,255,255,0.55);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">
+                        District Partner Program</p>
+                    <div class="pb-title">Become the GramConnect partner for your district.</div>
+                    <p class="pb-sub">Earn 15% commission on every GP sale in your district. We provide full training,
+                        sales kit, brochures, and backend support. You bring the local connections.</p>
+                    <div style="display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;">
+                        <div class="pb-stat"><strong>15%</strong>Commission per sale</div>
+                        <div class="pb-stat"><strong>₹2,000</strong>Referral bonus per GP</div>
+                        <div class="pb-stat"><strong>33</strong>Districts in Rajasthan</div>
+                    </div>
+                </div>
+                <div class="pb-actions">
+                    <a href="#contact" class="btn-primary">Apply as District Partner →</a>
+                    <a href="https://wa.me/919829000000?text=मुझे%20GramConnect%20district%20partner%20बनना%20है"
+                        target="_blank" rel="noopener" class="btn-ghost">WhatsApp Us</a>
+                </div>
+            </div>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:28px;margin-bottom:16px;font-weight:600;">
+                Districts where we are actively onboarding partners:</p>
+            <div class="district-grid">
+                <div class="dp-pill active">Jaipur ✓</div>
+                <div class="dp-pill active">Ajmer ✓</div>
+                <div class="dp-pill">Jodhpur</div>
+                <div class="dp-pill">Kota</div>
+                <div class="dp-pill">Bikaner</div>
+                <div class="dp-pill">Udaipur</div>
+                <div class="dp-pill soon">Alwar</div>
+                <div class="dp-pill soon">Sikar</div>
+                <div class="dp-pill soon">Bhilwara</div>
+                <div class="dp-pill soon">Barmer</div>
+                <div class="dp-pill soon">Nagaur</div>
+                <div class="dp-pill soon">Tonk</div>
+            </div>
+            <p style="font-size:11px;color:var(--text-light);margin-top:10px;">Faded = coming soon &nbsp;·&nbsp; Solid =
+                partner slots open now</p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section stone" id="faq">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:40px;">
+                <span class="section-eyebrow ey-green">FAQ</span>
+                <h2 class="section-title">आपके सवाल — हमारे जवाब</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item open">
+                    <div class="faq-q">How long does it take to build our Gram Panchayat website? <span
+                            class="icon">+</span></div>
+                    <div class="faq-a">पहचान Package is delivered in 7 working days. जनजुड़ाव in 10 days. विश्वास in 14
+                        days. All content is collected via WhatsApp — no office visit, no paperwork required.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Do we need internet or a computer to manage this? <span class="icon">+</span>
+                    </div>
+                    <div class="faq-a">No. The website works for any visitor on any phone, even on 2G. You can send news
+                        and announcements to our team via WhatsApp and we'll update it within 24 hours. Designed for
+                        rural India.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Is everything in Hindi? <span class="icon">+</span></div>
+                    <div class="faq-a">Yes. Every section — scheme info, news, directory, complaint form — is written in
+                        Hindi first so villagers of any age and literacy level can read and use it comfortably.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">What content do you need from us to get started? <span class="icon">+</span>
+                    </div>
+                    <div class="faq-a">We need: (1) Leader and ward member photos, (2) village name, population,
+                        tehsil/district, (3) key local contacts — hospital, school, police, (4) 5–10 village photos, (5)
+                        any existing announcements or notices. All collected via WhatsApp.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">What happens after the first year? <span class="icon">+</span></div>
+                    <div class="faq-a">Hosting renewal is ₹15,000 per year after the first year included in your
+                        package. All technical maintenance is handled by our team — no tech knowledge needed on your
+                        end.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">How does the social media setup work? <span class="icon">+</span></div>
+                    <div class="faq-a">We create and brand your Facebook page, YouTube channel, WhatsApp broadcast
+                        channel, and Instagram. For जनजुड़ाव and विश्वास packages, we also manage posting — 8
+                        Hindi-language posts/month to build an engaged local community audience.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">How do we pay? <span class="icon">+</span></div>
+                    <div class="faq-a">We accept PhonePe, Google Pay, NEFT, or Razorpay payment link sent on WhatsApp.
+                        50% advance required before work begins. Remaining 50% paid on delivery and approval. Simple,
+                        fast, cashless.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section alt" id="contact">
+        <div class="container">
+            <div style="margin-bottom:40px;">
+                <span class="section-eyebrow ey-amber">Get Started</span>
+                <h2 class="section-title">अपने गाँव को online करें — आज ही।</h2>
+                <p class="section-sub">Fill in your details and our team will call you within 24 hours. Or WhatsApp us
+                    for an instant response.</p>
+            </div>
+            <div class="contact-wrap">
+                <div class="contact-form-card">
+                    <h3>Request a Free Demo or Quote</h3>
+                    <p class="form-intro">No commitment · Response within 24 hours · Our team speaks Hindi</p>
+                    <div class="form-row">
+                        <div class="fg"><label>Your Name</label><input type="text"
+                                placeholder="e.g. Ramesh Singh Meena"></div>
+                        <div class="fg"><label>Mobile Number</label><input type="text" placeholder="+91 XXXXX XXXXX">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="fg"><label>Gram Panchayat Name</label><input type="text"
+                                placeholder="e.g. Ramgarh GP"></div>
+                        <div class="fg"><label>District</label>
+                            <select>
+                                <option>Select your district</option>
+                                <option>Jaipur</option>
+                                <option>Ajmer</option>
+                                <option>Jodhpur</option>
+                                <option>Kota</option>
+                                <option>Bikaner</option>
+                                <option>Udaipur</option>
+                                <option>Alwar</option>
+                                <option>Sikar</option>
+                                <option>Bhilwara</option>
+                                <option>Barmer</option>
+                                <option>Nagaur</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="fg"><label>Package Interested In</label>
+                        <select>
+                            <option>Select a package</option>
+                            <option>🌱 पहचान Package — ₹50,000 (Website + Listing)</option>
+                            <option>🌻 जनजुड़ाव Package — ₹1,00,000 (Website + Social Media)</option>
+                            <option>🌳 विश्वास Package — ₹3,00,000 (Full Community Platform)</option>
+                            <option>District Partner Program — 15% commission</option>
+                            <option>Not sure — please advise</option>
+                        </select>
+                    </div>
+                    <div class="fg"><label>Anything specific you'd like on your site?</label><textarea
+                            placeholder="e.g. Specific schemes, local events, WhatsApp integration, particular features..."></textarea>
+                    </div>
+                    <button class="form-submit" onclick="handleSubmit()">Submit & Get Called Back →</button>
+                    <p style="font-size:11px;color:var(--text-light);margin-top:10px;text-align:center;">Or WhatsApp
+                        directly: <a
+                            href="https://wa.me/919829000000?text=नमस्ते%2C%20मुझे%20GramConnect%20के%20बारे%20में%20जानकारी%20चाहिए"
+                            target="_blank" rel="noopener" style="color:var(--forest);font-weight:600;">+91 98290
+                            XXXXX</a></p>
+                </div>
+                <div class="contact-info">
+                    <div class="urgency-box">
+                        <div style="font-size:24px;flex-shrink:0;">⏰</div>
+                        <div>
+                            <strong>Limited Slots — First 50 GPs get 20% OFF</strong>
+                            <span>Early-mover discount for Jaipur & Ajmer. Book now to lock your price.</span>
+                        </div>
+                    </div>
+                    <div class="ci-card">
+                        <div class="ci-icon ci-grn">📞</div>
+                        <div>
+                            <h4>Call / WhatsApp</h4>
+                            <p>Our team speaks Hindi. Available Mon–Sat, 9am–7pm.<br><a href="tel:+919829000000">+91
+                                    98290 XXXXX</a></p>
+                        </div>
+                    </div>
+                    <div class="ci-card">
+                        <div class="ci-icon ci-amb">📧</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>For formal enquiries and quotations.<br><a
+                                    href="mailto:hello@gramconnect.in">hello@gramconnect.in</a></p>
+                        </div>
+                    </div>
+                    <div class="ci-card">
+                        <div class="ci-icon ci-vio">🏢</div>
+                        <div>
+                            <h4>Office</h4>
+                            <p>Acolyte Technology Pvt. Ltd. (CTPL)<br>Jaipur, Rajasthan — 302001<br><span
+                                    style="font-size:11px;color:var(--text-light);">Field visits available across
+                                    Rajasthan</span></p>
+                        </div>
+                    </div>
+                    <div class="ci-card">
+                        <div class="ci-icon ci-grn">🤝</div>
+                        <div>
+                            <h4>District Partnership Enquiries</h4>
+                            <p>Become a GramConnect partner for your district.<br><a
+                                    href="mailto:partners@gramconnect.in">partners@gramconnect.in</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="motif"></div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3>GramConnect</h3>
+                    <p>Rajasthan's dedicated digital platform for Gram Panchayats — building community identity, social
+                        media presence, and digital connectivity for every village in India.</p>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/MinistryOfPanchayatiRaj" target="_blank" rel="noopener"
+                            class="f-sb" title="Facebook">📘</a>
+                        <a href="https://www.youtube.com/@PanchayatiRajIndia" target="_blank" rel="noopener"
+                            class="f-sb" title="YouTube">▶</a>
+                        <a href="https://wa.me/919829000000" target="_blank" rel="noopener" class="f-sb"
+                            title="WhatsApp">📲</a>
+                        <a href="https://www.instagram.com/panchayatiraj_india/" target="_blank" rel="noopener"
+                            class="f-sb" title="Instagram">📸</a>
+                    </div>
+                    <div class="powered-note">Powered by <strong>CTPL — Acolyte Technology Pvt. Ltd.</strong><br>A
+                        Startupflora Initiative · Jaipur, Rajasthan</div>
+                </div>
+                <div class="footer-col">
+                    <h4>Packages</h4>
+                    <a href="#packages">🌱 पहचान — ₹50,000</a>
+                    <a href="#packages">🌻 जनजुड़ाव — ₹1,00,000</a>
+                    <a href="#packages">🌳 विश्वास — ₹3,00,000</a>
+                    <a href="#partners">District Partner Program</a>
+                    <a href="#contact">Request Quote</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Features</h4>
+                    <a href="#features">Panchayat Website</a>
+                    <a href="#features">Village Profile</a>
+                    <a href="#features">Scheme Information</a>
+                    <a href="#features">Grievance Portal</a>
+                    <a href="#features">Social Media Setup</a>
+                    <a href="#features">Community Building</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#demo">Live Demo</a>
+                    <a href="#process">How It Works</a>
+                    <a href="#partners">Become a Partner</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="mailto:hello@gramconnect.in">Contact Us</a>
+                    <a href="mailto:partners@gramconnect.in">Partnership Enquiries</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 GramConnect · All rights reserved</p>
+                <p class="ctpl">Website by GramConnect | Powered by CTPL (Acolyte Technology Pvt. Ltd.) / Startupflora
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY CTA -->
+    <div class="sticky-cta" id="stickyCta">
+        <p>🌾 <span>First 50 Gram Panchayats</span> get 20% OFF — Limited offer</p>
+        <div class="sticky-cta-actions">
+            <a href="https://wa.me/919829000000?text=नमस्ते%2C%20मुझे%20GramConnect%20की%20जानकारी%20चाहिए"
+                target="_blank" rel="noopener" class="btn-primary" style="font-size:13px;padding:10px 18px;">📲 WhatsApp
+                Us</a>
+            <a href="#contact" class="btn-ghost" style="font-size:13px;padding:10px 18px;">Get Quote →</a>
+        </div>
+    </div>
+
+    <script>
+        // FAQ
+        document.querySelectorAll('.faq-q').forEach(q => {
+            q.addEventListener('click', () => {
+                const item = q.parentElement;
+                const wasOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                if (!wasOpen) item.classList.add('open');
+            });
+        });
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function (e) {
+                const t = document.querySelector(this.getAttribute('href'));
+                if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+            });
+        });
+        // Sticky CTA
+        const cta = document.getElementById('stickyCta');
+        window.addEventListener('scroll', () => cta.classList.toggle('visible', window.scrollY > 600));
+        // District pills
+        document.querySelectorAll('.dp-pill:not(.soon)').forEach(p => {
+            p.addEventListener('click', function () {
+                document.querySelectorAll('.dp-pill').forEach(x => x.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        // Form
+        function handleSubmit() {
+            const btn = document.querySelector('.form-submit');
+            btn.textContent = '✓ Submitted! We\'ll call you within 24 hours.';
+            btn.style.background = '#1D9E75';
+            setTimeout(() => { btn.textContent = 'Submit & Get Called Back →'; btn.style.background = ''; }, 4000);
+        }
+        // Nav highlight on scroll
+        const secs = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let cur = '';
+            secs.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.style.background = ''; a.style.color = '';
+                if (a.getAttribute('href') === '#' + cur && !a.classList.contains('nav-cta')) {
+                    a.style.background = 'var(--forest-light)'; a.style.color = 'var(--forest)';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

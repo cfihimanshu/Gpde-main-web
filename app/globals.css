@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #0c1a12;
+  --color-ink-mid: #1e3828;
+  --color-forest: #0F6E56;
+  --color-forest-mid: #1D9E75;
+  --color-forest-light: #E1F5EE;
+  --color-saffron: #FFD700;
+  --color-saffron-light: #FFF9D6;
+  --color-saffron-dark: #CCAC00;
+  --color-violet: #534AB7;
+  --color-violet-light: #EEEDFE;
+  --color-cream: #FDFAF5;
+  --color-stone: #f5f0e8;
+  --color-border: #e5ddd0;
+  --color-text-main: #1a1a1a;
+  --color-text-muted: #5c5c5c;
+  --color-text-light: #8a8a8a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    font-family: 'Inter', 'Sora', sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-text-main);
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker 32s linear infinite;
 }
